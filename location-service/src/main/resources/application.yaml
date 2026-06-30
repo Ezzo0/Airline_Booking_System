@@ -1,0 +1,16 @@
+server:
+  port: 5004
+
+spring:
+  application:
+    name: location-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/location_service_db
+    username: postgres
+    password: root
+  jpa:
+    database:
+      platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true

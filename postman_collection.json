@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "Location Service API",
+    "description": "Collection for testing city and airport endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5004"
+    },
+    {
+      "key": "cityId",
+      "value": ""
+    },
+    {
+      "key": "airportId",
+      "value": ""
+    },
+    {
+      "key": "countryCode",
+      "value": "NG"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cities",
+      "item": [
+        {
+          "name": "Create City",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lagos\",\n  \"cityCode\": \"LOS\",\n  \"countryCode\": \"NG\",\n  \"countryName\": \"Nigeria\",\n  \"regionCode\": \"WAF\",\n  \"timeZoneOffset\": \"+01:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response && response.id) {",
+                  "  pm.collectionVariables.set('cityId', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Cities",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities?page=0&size=10&sortBy=name&sortDirection=asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "name"
+                },
+                {
+                  "key": "sortDirection",
+                  "value": "asc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get City By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{cityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update City",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lagos Updated\",\n  \"cityCode\": \"LOS\",\n  \"countryCode\": \"NG\",\n  \"countryName\": \"Nigeria\",\n  \"regionCode\": \"WAF\",\n  \"timeZoneOffset\": \"+01:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{cityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete City",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "{{cityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Cities",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/search?keyword=lag&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "lag"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cities By Country Code",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/country/{{countryCode}}?countryCode={{countryCode}}&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "country",
+                "{{countryCode}}"
+              ],
+              "query": [
+                {
+                  "key": "countryCode",
+                  "value": "{{countryCode}}"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Check City Existence",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/exist/LOS",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cities",
+                "exist",
+                "LOS"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Airports",
+      "item": [
+        {
+          "name": "Create Airport",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iataCode\": \"LOS\",\n  \"name\": \"Murtala Muhammed International Airport\",\n  \"timeZone\": \"Africa/Lagos\",\n  \"address\": {\n    \"street\": \"Ikeja\",\n    \"postalCode\": \"100001\"\n  },\n  \"cityId\": \"{{cityId}}\",\n  \"geoCode\": {\n    \"latitude\": 6.5774,\n    \"longitude\": 3.3212\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/airports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response && response.id) {",
+                  "  pm.collectionVariables.set('airportId', response.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Airport By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/airports/{{airportId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports",
+                "{{airportId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Airports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/airports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Airports By City Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/airports/city/{{cityId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports",
+                "city",
+                "{{cityId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Airport",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iataCode\": \"LOS\",\n  \"name\": \"Murtala Muhammed International Airport Updated\",\n  \"timeZone\": \"Africa/Lagos\",\n  \"address\": {\n    \"street\": \"Ikeja\",\n    \"postalCode\": \"100001\"\n  },\n  \"cityId\": \"{{cityId}}\",\n  \"geoCode\": {\n    \"latitude\": 6.5774,\n    \"longitude\": 3.3212\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/airports/{{airportId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports",
+                "{{airportId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Airport",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/airports/{{airportId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "airports",
+                "{{airportId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
